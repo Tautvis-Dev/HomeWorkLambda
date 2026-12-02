@@ -1,17 +1,31 @@
 package lt.vcd;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.lang.reflect.Array;
+import java.util.Arrays;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        Student[] students = {new Student("Marta", 82), new Student( "Jonas", 95),
+                new Student("Ieva", 71), new Student("Tomas", 88)};
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+
+
+        Arrays.sort(students, ((o1, o2) -> ((String) (o1.getName())).compareTo(o2.getName())));
+        System.out.print("By name: " + Arrays.toString(students));
+
+        System.out.println();
+
+        Arrays.sort(students, ((o1, o2) -> {
+            if(o1.getGrade() > o2.getGrade()) {
+                return -1;
+            }
+            if (o1.getGrade() < o2.getGrade()) {
+                return 1;
+            }
+            return 0;
+        }));
+
+        System.out.print("By grade: " + Arrays.toString(students));
+
     }
 }
